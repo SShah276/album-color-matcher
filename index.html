@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Ye Color Match</title>
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <div class="noise"></div>
+
+    <header>
+        <span class="tag">Kanye West</span>
+        <h1>Album Cover Color Match <span class="dot"></span></h1>
+        <p class="sub"></p>
+    </header>
+
+    <main>
+
+        <!-- Color Picker -->
+        <section class="picker-section">
+            <label for="colorPicker" class="picker-label">CHOOSE A COLOR FROM THE CIRCLE</label>
+            <div class="picker-wrapper">
+                <input type="color" id="colorPicker" value="#e63946" />
+                <div class="color-swatch" id="swatch"></div>
+            </div>
+            <div class="picked-values" id="pickedValues">RGB(230, 57, 70)</div>
+            <button id="matchBtn">FIND MATCH</button>
+        </section>
+
+        <!-- Pipeline Visualization -->
+        <section class="pipeline" id="pipeline">
+            <div class="pipe-step" id="pipe1">
+                <div class="pipe-icon">🎨</div>
+                <div class="pipe-label">Color Selected</div>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step" id="pipe2">
+                <div class="pipe-icon">🖼</div>
+                <div class="pipe-label">Sample Pixels</div>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step" id="pipe3">
+                <div class="pipe-icon">📐</div>
+                <div class="pipe-label">Avg RGB</div>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step" id="pipe4">
+                <div class="pipe-icon">📏</div>
+                <div class="pipe-label">Distance Score</div>
+            </div>
+            <div class="pipe-arrow">→</div>
+            <div class="pipe-step" id="pipe5">
+                <div class="pipe-icon">🏆</div>
+                <div class="pipe-label">Best Match</div>
+            </div>
+        </section>
+
+        <!-- Result -->
+        <section class="result" id="result">
+            <div class="result-inner">
+                <div class="result-left">
+                    <img id="resultImg" src="" alt="Album Cover" />
+                    <div class="match-bar-wrap">
+                        <div class="match-bar-label">COLOR MATCH</div>
+                        <div class="match-bar-track">
+                            <div class="match-bar-fill" id="matchFill"></div>
+                        </div>
+                        <div class="match-pct" id="matchPct"></div>
+                    </div>
+                </div>
+                <div class="result-right">
+                    <div class="result-album" id="resultAlbum"></div>
+                    <div class="result-year" id="resultYear"></div>
+                    <div class="result-avg-wrap">
+                        <div class="result-avg-label">ALBUM AVERAGE COLOR</div>
+                        <div class="result-avg-swatch" id="resultSwatch"></div>
+                        <div class="result-avg-rgb" id="resultRGB"></div>
+                    </div>
+                    <div class="all-scores" id="allScores"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Hidden canvas for pixel sampling -->
+    <canvas id="hiddenCanvas" style="display:none"></canvas>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,430 @@
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:wght@400;500&family=DM+Sans:wght@300;400;500&display=swap');
+
+:root {
+    --bg: #0c0c0c;
+    --surface: #141414;
+    --border: #242424;
+    --text: #e8e8e8;
+    --dim: #555;
+    --accent: #e63946;
+    --white: #f5f5f5;
+}
+
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    background: var(--bg);
+    color: var(--text);
+    font-family: 'DM Sans', sans-serif;
+    min-height: 100vh;
+    overflow-x: hidden;
+}
+
+/* Grain overlay */
+.noise {
+    pointer-events: none;
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    opacity: 0.035;
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 256 256' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)'/%3E%3C/svg%3E");
+    background-size: 200px;
+}
+
+/* ── HEADER ─────────────────────────────────────── */
+header {
+    padding: 56px 48px 32px;
+    border-bottom: 1px solid var(--border);
+    display: flex;
+    align-items: baseline;
+    gap: 24px;
+}
+
+.tag {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+    text-transform: uppercase;
+    border: 1px solid var(--border);
+    padding: 4px 10px;
+    border-radius: 2px;
+}
+
+header h1 {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(3rem, 8vw, 6rem);
+    letter-spacing: 0.04em;
+    color: var(--white);
+    line-height: 1;
+}
+
+.dot {
+    color: var(--accent);
+}
+
+.sub {
+    font-size: 0.85rem;
+    color: var(--dim);
+    font-weight: 300;
+    margin-left: auto;
+    align-self: center;
+}
+
+/* ── MAIN ───────────────────────────────────────── */
+main {
+    max-width: 1100px;
+    margin: 0 auto;
+    padding: 48px 48px 80px;
+}
+
+/* ── PICKER ─────────────────────────────────────── */
+.picker-section {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 16px;
+    margin-bottom: 48px;
+}
+
+.picker-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.68rem;
+    letter-spacing: 0.15em;
+    color: var(--dim);
+}
+
+.picker-wrapper {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+input[type="color"] {
+    -webkit-appearance: none;
+    width: 72px;
+    height: 72px;
+    border: none;
+    border-radius: 50%;
+    cursor: pointer;
+    padding: 0;
+    background: none;
+    outline: 3px solid var(--border);
+    outline-offset: 3px;
+    transition: outline-color 0.2s;
+}
+
+input[type="color"]:hover {
+    outline-color: var(--dim);
+}
+
+input[type="color"]::-webkit-color-swatch-wrapper {
+    padding: 0;
+    border-radius: 50%;
+}
+
+input[type="color"]::-webkit-color-swatch {
+    border: none;
+    border-radius: 50%;
+}
+
+.color-swatch {
+    width: 120px;
+    height: 72px;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    transition: background 0.15s;
+}
+
+.picked-values {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.82rem;
+    color: var(--dim);
+}
+
+button#matchBtn {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: 1.1rem;
+    letter-spacing: 0.12em;
+    background: var(--accent);
+    color: #fff;
+    border: none;
+    padding: 14px 40px;
+    border-radius: 2px;
+    cursor: pointer;
+    transition: transform 0.15s, opacity 0.2s;
+    margin-top: 8px;
+}
+
+button#matchBtn:hover {
+    opacity: 0.88;
+    transform: translateY(-1px);
+}
+
+button#matchBtn:active {
+    transform: translateY(0);
+}
+
+/* ── PIPELINE ───────────────────────────────────── */
+.pipeline {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 56px;
+    flex-wrap: wrap;
+}
+
+.pipe-step {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 14px 18px;
+    min-width: 90px;
+    transition: border-color 0.3s, transform 0.3s;
+}
+
+.pipe-step.active {
+    border-color: var(--accent);
+    transform: translateY(-3px);
+}
+
+.pipe-step.done {
+    border-color: #2a9d8f;
+}
+
+.pipe-icon {
+    font-size: 1.2rem;
+}
+
+.pipe-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.6rem;
+    letter-spacing: 0.08em;
+    color: var(--dim);
+    text-align: center;
+    text-transform: uppercase;
+}
+
+.pipe-arrow {
+    color: var(--border);
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+/* ── RESULT ─────────────────────────────────────── */
+.result {
+    display: none;
+    animation: fadeUp 0.5s ease forwards;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.result-inner {
+    display: grid;
+    grid-template-columns: 320px 1fr;
+    gap: 48px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+    padding: 36px;
+}
+
+.result-left {
+    display: flex;
+    flex-direction: column;
+    gap: 20px;
+}
+
+#resultImg {
+    width: 100%;
+    aspect-ratio: 1;
+    object-fit: cover;
+    border-radius: 6px;
+    border: 1px solid var(--border);
+    display: block;
+}
+
+.match-bar-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+
+.match-bar-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+}
+
+.match-bar-track {
+    height: 6px;
+    background: var(--border);
+    border-radius: 3px;
+    overflow: hidden;
+}
+
+.match-bar-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, #2a9d8f, #e9c46a);
+    border-radius: 3px;
+    transition: width 0.8s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.match-pct {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--text);
+}
+
+/* Result right */
+.result-right {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    justify-content: center;
+}
+
+.result-album {
+    font-family: 'Bebas Neue', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    letter-spacing: 0.05em;
+    color: var(--white);
+    line-height: 1.1;
+}
+
+.result-year {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.8rem;
+    color: var(--dim);
+    margin-top: -16px;
+}
+
+.result-avg-wrap {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.result-avg-label {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.62rem;
+    letter-spacing: 0.12em;
+    color: var(--dim);
+}
+
+.result-avg-swatch {
+    width: 100%;
+    height: 40px;
+    border-radius: 4px;
+    border: 1px solid var(--border);
+    transition: background 0.3s;
+}
+
+.result-avg-rgb {
+    font-family: 'DM Mono', monospace;
+    font-size: 0.75rem;
+    color: var(--dim);
+}
+
+/* All scores list */
+.all-scores {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.score-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-family: 'DM Mono', monospace;
+    font-size: 0.7rem;
+}
+
+.score-album-name {
+    color: var(--dim);
+    width: 200px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.score-track {
+    flex: 1;
+    height: 3px;
+    background: var(--border);
+    border-radius: 2px;
+    overflow: hidden;
+}
+
+.score-fill {
+    height: 100%;
+    background: var(--dim);
+    border-radius: 2px;
+    transition: width 0.6s ease;
+}
+
+.score-row.winner .score-album-name {
+    color: #e9c46a;
+}
+
+.score-row.winner .score-fill {
+    background: #e9c46a;
+}
+
+.score-dist {
+    color: var(--dim);
+    width: 44px;
+    text-align: right;
+}
+
+@media (max-width: 720px) {
+    header {
+        padding: 32px 24px 24px;
+        flex-wrap: wrap;
+    }
+
+    main {
+        padding: 32px 24px 60px;
+    }
+
+    .result-inner {
+        grid-template-columns: 1fr;
+    }
+
+    .pipeline {
+        gap: 4px;
+    }
+
+    .pipe-step {
+        min-width: 70px;
+        padding: 10px 12px;
+    }
+}
